@@ -1,0 +1,34 @@
+name: windows-test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Unzip source and publish
+        shell: pwsh
+        run: |
+          Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
+          Get-ChildItem src -Recurse -Include *.csproj,*.sln,*.slnx | ForEach-Object { $_.FullName }
+          $projs = Get-ChildItem src -Recurse -Filter *.csproj
+          foreach ($p in $projs) { Write-Host "=== $($p.FullName) ==="; Get-Content $p.FullName }
+          $proj = $projs | Sort-Object { $_.Name -notmatch 'Wiriper' }, FullName | Select-Object -First 1
+          Write-Host "Publishing $($proj.FullName)"
+          dotnet --info
+          dotnet publish $proj.FullName -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -o publish
+          Get-ChildItem publish -Recurse | Select-Object -First 100 FullName
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiriper-win-x64
+          path: publish/**
+          if-no-files-found: error
