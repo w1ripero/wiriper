@@ -17,26 +17,29 @@ jobs:
         run: |
           Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
           function Find($n){ (Get-ChildItem src -Recurse -Filter $n | Select-Object -First 1).FullName }
-          function AddAlias($file,$alias){ $l=[System.Collections.ArrayList](Get-Content $file); if(-not ($l -contains $alias)){ $l.Insert(0,$alias); Set-Content $file $l -Encoding UTF8; Write-Host "ALIAS $file $alias" } }
+          function AddAlias($file,$alias){ $l=[System.Collections.ArrayList](Get-Content $file); if(-not ($l -contains $alias)){ $l.Insert(0,$alias); Set-Content $file $l -Encoding UTF8 } }
           $main = Find 'MainWindow.xaml.cs'
           $opt = Find 'Optimize.cs'
           $m = [System.Collections.ArrayList](Get-Content $main)
-          foreach($r in @(@(2963,2973),@(4185,4195),@(7440,7452))){ for($i=$r[0];$i -le $r[1];$i++){ Write-Host "CTX $i $($m[$i-1])" } }
-          Select-String -Path $main -Pattern 'Res\(string' | ForEach-Object { Write-Host "RESDEF $($_.LineNumber) $($_.Line)" }
           $m[7249] = '                new Rect(117, 463, 384, 61), ResumeButton, ActivateHero, "Resume playing", priority: 100,'
           $m[8474] = $m[8474].Replace('))); //', ')))); //')
-          Write-Host "TB7446 $($m[7445])"
-          if($m[7445] -match '^\s*[\w\.]+\.Background\s*='){ $m[7445] = '// patched TextBlock.Background: ' + $m[7445] }
-          elseif($m[7445] -match 'Background\s*='){ $m[7445] = $m[7445] -replace 'Background\s*=\s*[^,;]+,?\s*','' }
-          for($i=0;$i -lt $m.Count;$i++){ if($m[$i] -match 'Res\(string' -and $m[$i] -notmatch 'static' -and $m[$i] -match '(Brush|object|SolidColorBrush)\s+Res\('){ $m[$i] = $m[$i] -replace '(Brush|object|SolidColorBrush)(\s+Res\()','static $1$2'; Write-Host "RESSTATIC $($i+1) $($m[$i])" } }
+          $m[7445] = '            // TextBlock has no Background in WinUI'
+          $m[7446] = ''
+          for($i=0;$i -lt $m.Count;$i++){
+            $m[$i] = $m[$i].Replace('Microsoft.UI.Xaml.Automation.AccessibilityView', 'Microsoft.UI.Xaml.Automation.Peers.AccessibilityView')
+            if($m[$i] -match 'Res\(string' -and $m[$i] -notmatch 'static' -and $m[$i] -match '(FontFamily|Brush|object|SolidColorBrush)\s+Res\('){ $m[$i] = $m[$i] -replace '(FontFamily|Brush|object|SolidColorBrush)(\s+Res\()','static $1$2'; Write-Host "RESSTATIC $($i+1) $($m[$i])" }
+          }
           Set-Content $main $m -Encoding UTF8
           AddAlias $main 'using Panel = Microsoft.UI.Xaml.Controls.Panel;'
-          AddAlias $main 'using AccessibilityView = Microsoft.UI.Xaml.Automation.Peers.AccessibilityView;'
           AddAlias (Find 'RenderDiagnostics.cs') 'using Path = System.IO.Path;'
           AddAlias (Find 'ArtworkEngine.cs') 'using FileAttributes = System.IO.FileAttributes;'
           $o = [System.Collections.ArrayList](Get-Content $opt)
           $o.Insert(1117, '                }')
           Set-Content $opt $o -Encoding UTF8
+          $appcs = Find 'App.xaml.cs'
+          $ac = Get-Content $appcs
+          for($i=1;$i -le 25;$i++){ Write-Host "APPCS $i $($ac[$i-1])" }
+          for($i=445;$i -le 470;$i++){ Write-Host "APPCS $i $($ac[$i-1])" }
           $proj = Get-ChildItem src -Recurse -Filter *.csproj | Select-Object -First 1
           dotnet publish $proj.FullName -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -o publish
           Get-ChildItem publish -Recurse | Select-Object -First 100 FullName
