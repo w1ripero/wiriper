@@ -8,33 +8,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 8.0.x
-      - name: Unzip, patch syntax, publish
+      - name: Diagnose
         shell: pwsh
         run: |
           Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
-          $main = (Get-ChildItem src -Recurse -Filter MainWindow.xaml.cs | Select-Object -First 1).FullName
           $opt = (Get-ChildItem src -Recurse -Filter Optimize.cs | Select-Object -First 1).FullName
-          function Show($lines,$from,$to){ for($i=$from;$i -le $to;$i++){ Write-Host ("CTX {0}: {1}" -f $i,$lines[$i-1]) } }
-          $m = [System.Collections.ArrayList](Get-Content $main)
-          $o = [System.Collections.ArrayList](Get-Content $opt)
-          Show $m 7245 7255
-          Show $m 8468 8490
-          Show $o 1100 1125
-          $m[7249] = '                new Rect(117, 463, 384, 61), ResumeButton, ActivateHero, "Resume playing", priority: 100,'
-          $m[8474] = $m[8474].Replace('))); //', ')))); //')
-          Set-Content $main $m -Encoding UTF8
-          Write-Host "AFTER 7250: $($m[7249])"
-          Write-Host "AFTER 8475: $($m[8474])"
-          $proj = Get-ChildItem src -Recurse -Filter *.csproj | Select-Object -First 1
-          dotnet publish $proj.FullName -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -o publish
-          Get-ChildItem publish -Recurse | Select-Object -First 100 FullName
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: wiriper-win-x64
-          path: publish/**
-          if-no-files-found: error
+          $o = Get-Content $opt
+          for($i=1030;$i -le 1113;$i++){ Write-Host ("CTX {0}: {1}" -f $i,$o[$i-1]) }
+          Get-ChildItem src -Recurse -Include *.cs,*.xaml | Select-String -Pattern 'NullOrEmpty|class .*Converter|IValueConverter' | ForEach-Object { Write-Host "GREP $($_.Path):$($_.LineNumber): $($_.Line.Trim())" }
+          $app = Get-ChildItem src -Recurse -Filter App.xaml | Select-Object -First 1
+          $a = Get-Content $app.FullName
+          for($i=1;$i -le [Math]::Min(200,$a.Count);$i++){ if($a[$i-1] -match 'Converter|xmlns'){ Write-Host ("APP {0}: {1}" -f $i,$a[$i-1]) } }
