@@ -18,14 +18,20 @@ jobs:
           Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
           function Find($n){ (Get-ChildItem src -Recurse -Filter $n | Select-Object -First 1).FullName }
           function AddAlias($file,$alias){ $l=[System.Collections.ArrayList](Get-Content $file); if(-not ($l -contains $alias)){ $l.Insert(0,$alias); Set-Content $file $l -Encoding UTF8 } }
+          function Show($lines,$from,$to,$tag){ for($i=$from;$i -le $to;$i++){ Write-Host "$tag $i $($lines[$i-1])" } }
           $main = Find 'MainWindow.xaml.cs'
           $opt = Find 'Optimize.cs'
           $cm = Find 'ConsoleMode.cs'
-          Select-String -Path $cm -Pattern '^\s*(public|internal|private|static|sealed|partial|abstract)*\s*class\s+\w+' | ForEach-Object { Write-Host "CMCLASS $($_.LineNumber) $($_.Line.Trim())" }
-          $c = [System.Collections.ArrayList](Get-Content $cm)
-          for($i=2680;$i -le 2695;$i++){ Write-Host "CTXCM $i $($c[$i-1])" }
-          if($c[2689] -match 'TryHealBrokenShellOnSignOut45'){ $c[2689] = $c[2689].Replace('TryHealBrokenShellOnSignOut45(', 'ConsoleMode.TryHealBrokenShellOnSignOut45(') }
-          Set-Content $cm $c -Encoding UTF8
+          Select-String -Path $cm -Pattern 'class\s+\w+' | ForEach-Object { Write-Host "CMCLASS $($_.LineNumber) $($_.Line.Trim())" }
+          $gg = Find 'GameGraphics.cs'
+          $g = Get-Content $gg
+          Show $g 945 980 'CTXGG'
+          $pers = Find 'Persistence.cs'
+          $p = Get-Content $pers
+          Show $p 235 285 'CTXPERS'
+          $m0 = Get-Content $main
+          Show $m0 9335 9405 'CTXMAIN'
+          Show $m0 9750 9765 'CTXMAIN'
           $m = [System.Collections.ArrayList](Get-Content $main)
           $m[7249] = '                new Rect(117, 463, 384, 61), ResumeButton, ActivateHero, "Resume playing", priority: 100,'
           $m[8474] = $m[8474].Replace('))); //', ')))); //')
@@ -34,9 +40,9 @@ jobs:
           $m[7903] = $m[7903].Replace('g.GfxConfigured;', 'g.GfxConfigured ?? false;')
           $skip = $false
           for($i=0;$i -lt $m.Count;$i++){
-            $m[$i] = $m[$i].Replace('Microsoft.UI.Xaml.Automation.AccessibilityView', 'Microsoft.UI.Xaml.Automation.Peers.AccessibilityView').Replace('Windows.UI.Text.FontWeights', 'Microsoft.UI.Text.FontWeights')
+            $m[$i] = $m[$i].Replace('Microsoft.UI.Xaml.Automation.AccessibilityView', 'Microsoft.UI.Xaml.Automation.Peers.AccessibilityView').Replace('Windows.UI.Text.FontWeights', 'Microsoft.UI.Text.FontWeights').Replace('UIElement.GotFocusEvent', 'FrameworkElement.GotFocusEvent').Replace('UIElement.LostFocusEvent', 'FrameworkElement.LostFocusEvent')
             if($m[$i] -match 'Res\(string' -and $m[$i] -notmatch 'static' -and $m[$i] -match '(FontFamily|Brush|object|SolidColorBrush)\s+Res\('){ $m[$i] = $m[$i] -replace '(FontFamily|Brush|object|SolidColorBrush)(\s+Res\()','static $1$2' }
-            if(-not $skip -and $m[$i] -match '^\s*[\w\.]+\.Resources\[.*\]\s*='){ $skip = $true }
+            if(-not $skip -and $m[$i] -match '\.Resources\[.*\]\s*='){ $skip = $true }
             if($skip){ $done = $m[$i] -match ';\s*(//.*)?$'; $m[$i] = '// Style.Resources not in WinUI: ' + $m[$i]; if($done){ $skip = $false } }
           }
           Set-Content $main $m -Encoding UTF8
