@@ -27,7 +27,7 @@ jobs:
           Set-Content $cm $c -Encoding UTF8
           $gg = Find 'GameGraphics.cs'; $g = [System.Collections.ArrayList](Get-Content $gg)
           Select-String -Path $gg -Pattern 'LogStep\(' | ForEach-Object { Write-Host "LOGSTEP $($_.LineNumber) $($_.Line.Trim())" }
-          Write-Host "GG964 $($g[963])"; $g[963] = $g[963] -replace '\bLogStep\b(?!\s*\()', '(s, i) => LogStep(s, i)'; Write-Host "GG964AFTER $($g[963])"
+          Write-Host "GG964 $($g[963])"; $g[963] = $g[963] -replace '\bConsider\b(?!\s*\()', '(s, i) => Consider(s, i)'; Write-Host "GG964AFTER $($g[963])"
           Set-Content $gg $g -Encoding UTF8
           $pers = Find 'Persistence.cs'; $p = [System.Collections.ArrayList](Get-Content $pers)
           $p[264] = $p[264].Replace('var existing', 'var existingFile')
