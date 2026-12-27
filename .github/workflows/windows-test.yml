@@ -16,25 +16,19 @@ jobs:
         shell: pwsh
         run: |
           Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
-          Get-ChildItem src -Recurse -Include *.cs,*.xaml | Select-String -Pattern 'ResumeButton|void RegisterChrome' | Select-Object -First 60 | ForEach-Object { "$($_.Path):$($_.LineNumber): $($_.Line.Trim())" }
           $main = (Get-ChildItem src -Recurse -Filter MainWindow.xaml.cs | Select-Object -First 1).FullName
           $opt = (Get-ChildItem src -Recurse -Filter Optimize.cs | Select-Object -First 1).FullName
+          function Show($lines,$from,$to){ for($i=$from;$i -le $to;$i++){ Write-Host ("CTX {0}: {1}" -f $i,$lines[$i-1]) } }
           $m = [System.Collections.ArrayList](Get-Content $main)
-          Write-Host "BEFORE 7250: $($m[7249])"
-          Write-Host "BEFORE 8475: $($m[8474])"
-          Write-Host "BEFORE 8483: $($m[8482])"
-          $m[7249] = '            RegisterChrome("hero.resume", "Home", ChromeZone.Hero, new Rect(_launchPad.Left + _launchPad.Width - 208, _launchPad.Top - 22, 208, 48), ResumeButton, () => ResumeButton_Click(ResumeButton, new RoutedEventArgs()), "Resume game",'
-          $m[8474] = $m[8474] -replace '\);\s*$', '));'
-          if ($m[8482] -notmatch ';\s*$') { $m[8482] = $m[8482] + ');' }
-          Set-Content $main $m -Encoding UTF8
           $o = [System.Collections.ArrayList](Get-Content $opt)
-          Write-Host "BEFORE opt1115: $($o[1114])"
-          $o[1114] = '                { Log.Fail(label + " - applied but journal not saved; drift check unavailable."); }'
-          Set-Content $opt $o -Encoding UTF8
-          Write-Host "AFTER 7250: $($m[7249]) $($m[7250])"
+          Show $m 7245 7255
+          Show $m 8468 8490
+          Show $o 1100 1125
+          $m[7249] = '                new Rect(117, 463, 384, 61), ResumeButton, ActivateHero, "Resume playing", priority: 100,'
+          $m[8474] = $m[8474].Replace('))); //', ')))); //')
+          Set-Content $main $m -Encoding UTF8
+          Write-Host "AFTER 7250: $($m[7249])"
           Write-Host "AFTER 8475: $($m[8474])"
-          Write-Host "AFTER 8483: $($m[8482])"
-          Write-Host "AFTER opt1115: $($o[1114])"
           $proj = Get-ChildItem src -Recurse -Filter *.csproj | Select-Object -First 1
           dotnet publish $proj.FullName -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -o publish
           Get-ChildItem publish -Recurse | Select-Object -First 100 FullName
