@@ -16,35 +16,28 @@ jobs:
         shell: pwsh
         run: |
           Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
-          $main = (Get-ChildItem src -Recurse -Filter MainWindow.xaml.cs | Select-Object -First 1).FullName
-          $opt = (Get-ChildItem src -Recurse -Filter Optimize.cs | Select-Object -First 1).FullName
+          function Find($n){ (Get-ChildItem src -Recurse -Filter $n | Select-Object -First 1).FullName }
+          function AddAlias($file,$alias){ $l=[System.Collections.ArrayList](Get-Content $file); if(-not ($l -contains $alias)){ $l.Insert(0,$alias); Set-Content $file $l -Encoding UTF8; Write-Host "ALIAS $file $alias" } }
+          $main = Find 'MainWindow.xaml.cs'
+          $opt = Find 'Optimize.cs'
           $m = [System.Collections.ArrayList](Get-Content $main)
+          foreach($r in @(@(2963,2973),@(4185,4195),@(7440,7452))){ for($i=$r[0];$i -le $r[1];$i++){ Write-Host "CTX $i $($m[$i-1])" } }
+          Select-String -Path $main -Pattern 'Res\(string' | ForEach-Object { Write-Host "RESDEF $($_.LineNumber) $($_.Line)" }
           $m[7249] = '                new Rect(117, 463, 384, 61), ResumeButton, ActivateHero, "Resume playing", priority: 100,'
           $m[8474] = $m[8474].Replace('))); //', ')))); //')
+          Write-Host "TB7446 $($m[7445])"
+          if($m[7445] -match '^\s*[\w\.]+\.Background\s*='){ $m[7445] = '// patched TextBlock.Background: ' + $m[7445] }
+          elseif($m[7445] -match 'Background\s*='){ $m[7445] = $m[7445] -replace 'Background\s*=\s*[^,;]+,?\s*','' }
+          for($i=0;$i -lt $m.Count;$i++){ if($m[$i] -match 'Res\(string' -and $m[$i] -notmatch 'static' -and $m[$i] -match '(Brush|object|SolidColorBrush)\s+Res\('){ $m[$i] = $m[$i] -replace '(Brush|object|SolidColorBrush)(\s+Res\()','static $1$2'; Write-Host "RESSTATIC $($i+1) $($m[$i])" } }
           Set-Content $main $m -Encoding UTF8
+          AddAlias $main 'using Panel = Microsoft.UI.Xaml.Controls.Panel;'
+          AddAlias $main 'using AccessibilityView = Microsoft.UI.Xaml.Automation.Peers.AccessibilityView;'
+          AddAlias (Find 'RenderDiagnostics.cs') 'using Path = System.IO.Path;'
+          AddAlias (Find 'ArtworkEngine.cs') 'using FileAttributes = System.IO.FileAttributes;'
           $o = [System.Collections.ArrayList](Get-Content $opt)
-          $depth = 0
-          for($i=1078;$i -le 1122;$i++){ $line=$o[$i-1]; $depth += ([regex]::Matches($line,'\{')).Count; $depth -= ([regex]::Matches($line,'\}')).Count; Write-Host "DEPTH $i $depth $line" }
           $o.Insert(1117, '                }')
           Set-Content $opt $o -Encoding UTF8
           $proj = Get-ChildItem src -Recurse -Filter *.csproj | Select-Object -First 1
-          $found = Get-ChildItem src -Recurse -Filter *.cs | Select-String -Pattern 'class NullOrEmptyToCollapsedConverter'
-          Write-Host "CONVERTER_FOUND $found"
-          if (-not $found) {
-            $conv = Join-Path $proj.DirectoryName 'NullOrEmptyToCollapsedConverter.cs'
-            @'
-          using System;
-          using Microsoft.UI.Xaml;
-          using Microsoft.UI.Xaml.Data;
-          namespace WiriperWinUI;
-          public sealed class NullOrEmptyToCollapsedConverter : IValueConverter
-          {
-              public object Convert(object value, Type targetType, object parameter, string language) => string.IsNullOrWhiteSpace(value as string) ? Visibility.Collapsed : Visibility.Visible;
-              public object ConvertBack(object value, Type targetType, object parameter, string language) => throw new NotImplementedException();
-          }
-          '@ | Set-Content $conv -Encoding UTF8
-            Write-Host "CREATED $conv"
-          }
           dotnet publish $proj.FullName -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -o publish
           Get-ChildItem publish -Recurse | Select-Object -First 100 FullName
       - name: Upload artifact
