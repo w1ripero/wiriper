@@ -18,28 +18,34 @@ jobs:
           Expand-Archive -Path Wiriper-133.0-winui.zip -DestinationPath src -Force
           function Find($n){ (Get-ChildItem src -Recurse -Filter $n | Select-Object -First 1).FullName }
           function AddAlias($file,$alias){ $l=[System.Collections.ArrayList](Get-Content $file); if(-not ($l -contains $alias)){ $l.Insert(0,$alias); Set-Content $file $l -Encoding UTF8 } }
+          function Show($lines,$from,$to,$tag){ for($i=$from;$i -le $to;$i++){ Write-Host "$tag $i $($lines[$i-1])" } }
           $main = Find 'MainWindow.xaml.cs'
           $opt = Find 'Optimize.cs'
+          $pers = Find 'Persistence.cs'
           $m = [System.Collections.ArrayList](Get-Content $main)
+          Show $m 2685 2695 'CTXMAIN'
+          Show $m 7898 7912 'CTXMAIN'
+          Show $m 9272 9300 'CTXMAIN'
+          $p = [System.Collections.ArrayList](Get-Content $pers)
+          Show $p 240 285 'CTXPERS'
+          Get-ChildItem src -Recurse -Filter *.cs | Select-String -Pattern 'TryHealBrokenShell' | ForEach-Object { Write-Host "GREPHEAL $($_.Path):$($_.LineNumber) $($_.Line.Trim())" }
           $m[7249] = '                new Rect(117, 463, 384, 61), ResumeButton, ActivateHero, "Resume playing", priority: 100,'
           $m[8474] = $m[8474].Replace('))); //', ')))); //')
           $m[7445] = '            // TextBlock has no Background in WinUI'
           $m[7446] = ''
           for($i=0;$i -lt $m.Count;$i++){
-            $m[$i] = $m[$i].Replace('Microsoft.UI.Xaml.Automation.AccessibilityView', 'Microsoft.UI.Xaml.Automation.Peers.AccessibilityView')
-            if($m[$i] -match 'Res\(string' -and $m[$i] -notmatch 'static' -and $m[$i] -match '(FontFamily|Brush|object|SolidColorBrush)\s+Res\('){ $m[$i] = $m[$i] -replace '(FontFamily|Brush|object|SolidColorBrush)(\s+Res\()','static $1$2'; Write-Host "RESSTATIC $($i+1) $($m[$i])" }
+            $m[$i] = $m[$i].Replace('Microsoft.UI.Xaml.Automation.AccessibilityView', 'Microsoft.UI.Xaml.Automation.Peers.AccessibilityView').Replace('Windows.UI.Text.FontWeights', 'Microsoft.UI.Text.FontWeights')
+            if($m[$i] -match 'Res\(string' -and $m[$i] -notmatch 'static' -and $m[$i] -match '(FontFamily|Brush|object|SolidColorBrush)\s+Res\('){ $m[$i] = $m[$i] -replace '(FontFamily|Brush|object|SolidColorBrush)(\s+Res\()','static $1$2' }
+            if($m[$i] -match '^\s*[\w\.]+\.Resources\[.*\]\s*=.*;\s*$'){ $m[$i] = '// Style.Resources not in WinUI: ' + $m[$i] }
           }
           Set-Content $main $m -Encoding UTF8
           AddAlias $main 'using Panel = Microsoft.UI.Xaml.Controls.Panel;'
           AddAlias (Find 'RenderDiagnostics.cs') 'using Path = System.IO.Path;'
           AddAlias (Find 'ArtworkEngine.cs') 'using FileAttributes = System.IO.FileAttributes;'
           $o = [System.Collections.ArrayList](Get-Content $opt)
+          for($i=1094;$i -le 1112;$i++){ $o[$i] = $o[$i] -replace '\bvar k\b','var k2' -replace '\bk\.','k2.' }
           $o.Insert(1117, '                }')
           Set-Content $opt $o -Encoding UTF8
-          $appcs = Find 'App.xaml.cs'
-          $ac = Get-Content $appcs
-          for($i=1;$i -le 25;$i++){ Write-Host "APPCS $i $($ac[$i-1])" }
-          for($i=445;$i -le 470;$i++){ Write-Host "APPCS $i $($ac[$i-1])" }
           $proj = Get-ChildItem src -Recurse -Filter *.csproj | Select-Object -First 1
           dotnet publish $proj.FullName -c Release -r win-x64 --self-contained true -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true -o publish
           Get-ChildItem publish -Recurse | Select-Object -First 100 FullName
