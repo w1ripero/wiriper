@@ -15,7 +15,7 @@ jobs:
       - name: Unzip, patch, publish
         shell: pwsh
         run: |
-          Expand-Archive -Path Wiriper-136.0-winui-source.zip -DestinationPath src -Force
+          Expand-Archive -Path Wiriper-137.0-winui-source.zip -DestinationPath src -Force
           function Find($n){ (Get-ChildItem src -Recurse -Filter $n | Select-Object -First 1).FullName }
           function AddAlias($file,$alias){ $l=[System.Collections.ArrayList](Get-Content $file); if(-not ($l -contains $alias)){ $l.Insert(0,$alias); Set-Content $file $l -Encoding UTF8 } }
           $main = Find 'MainWindow.xaml.cs'; $opt = Find 'Optimize.cs'; $cm = Find 'ConsoleMode.cs'
