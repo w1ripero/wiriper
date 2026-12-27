@@ -40,7 +40,7 @@ jobs:
           $m[7903] = $m[7903].Replace('g.GfxConfigured;', 'g.GfxConfigured ?? false;')
           $m[9756] = '        dialog.GotFocus += (_, _) =>'
           $m[9757] = '        {'
-          $m[9764] = '        };'
+          $m[9758] = ''; $m[9764] = '        };'
           $skip = $false
           for($i=0;$i -lt $m.Count;$i++){
             $m[$i] = $m[$i].Replace('Microsoft.UI.Xaml.Automation.AccessibilityView', 'Microsoft.UI.Xaml.Automation.Peers.AccessibilityView').Replace('Windows.UI.Text.FontWeights', 'Microsoft.UI.Text.FontWeights').Replace('= style.Resources;', '= Application.Current.Resources;')
