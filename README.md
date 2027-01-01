@@ -101,6 +101,10 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Audio & display depth** (227.6) — per-game volume/mute profile
+  applied on launch with the previous volume restored on exit, measured
+  display guidance (current mode vs supported refresh/resolution/HDR),
+  and a night-mode schedule (warm tint in WIRIPER, default off).
 - **Controller profiles per game** (227.5) — per-game deadzone, vibration
   and remap preset (Standard / Southpaw / A-B / X-Y / triggers-as-bumpers)
   with a remapping preview, plus deadzone calibration from real rest
