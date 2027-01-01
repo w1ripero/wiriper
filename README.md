@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,14 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 14** (229.4, release candidate) — achievements &
+  profile, real only: 14 achievements computed from verified sessions
+  WIRIPER itself observed on this PC (earned dates derived from that
+  record; duplicate/unverified/interrupted sessions never count) plus
+  current library/favorite records, a transparent points/level score,
+  a three-day streak and verified playtime by game. No Steam/Epic
+  account is connected, so no platform achievement counts are shown
+  or invented.
 - **Ultimate Phase 13** (229.3, release candidate) — console
   controller UX: dominant-axis left-stick navigation (diagonals follow
   the stronger push), accelerating hold-to-repeat, LT/RT page jumps,
