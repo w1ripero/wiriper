@@ -101,6 +101,10 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Backup export/import + schedule** (227.4) — portable local package of
+  settings, library and profiles, optionally password-encrypted
+  (AES-256-GCM); import verifies integrity and shows the restore preview
+  before anything changes. Backup schedule Daily / Weekly / Off on start.
 - **Grouped notifications + quiet hours** (227.3) — Games / Downloads &
   Store / Devices / System groups with unread counts, a quiet-hours
   schedule that wraps midnight next to manual Quiet (events always
