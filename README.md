@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,14 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 12** (229.2, release candidate) — background
+  intelligence & safe automatic maintenance: one scheduler owns
+  background upkeep with a visible journal. Read-only health and cache
+  checks run on schedule and are deferred while a game is running,
+  loading or rescanning. The only automatic cleanup is WIRIPER's own
+  diagnostic logs older than 30 days, opt-in and off by default; user
+  files, saves and Windows settings are never touched, and no service
+  is disabled. Every run records its exact result.
 - **Ultimate Phase 11** (229.1, release candidate) — real AI
   infrastructure, honest and offline-first: no embedded or shared API
   key ever; optionally configure your OWN OpenAI-compatible endpoint +
