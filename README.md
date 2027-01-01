@@ -101,6 +101,10 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Grouped notifications + quiet hours** (227.3) — Games / Downloads &
+  Store / Devices / System groups with unread counts, a quiet-hours
+  schedule that wraps midnight next to manual Quiet (events always
+  record), history by day, and media/quick toggles in Control Center.
 - **Universal search** (227.2) — one search across installed games,
   settings, actions and live deals/free/upcoming offers, with typo
   tolerance ("setings" still finds Settings), recent searches/commands,
