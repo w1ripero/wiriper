@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,14 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 07** (228.7, release candidate) — artwork & metadata
+  intelligence: Iran-first provider fallback with no key needed
+  (official Steam/Epic → Wikipedia/Wikimedia → optional IGDB /
+  SteamGridDB / RAWG), Wikipedia exact-title + "(video game)" +
+  "(YEAR video game)" candidates with unrelated-article rejection
+  (an exact-title page about something else is never assigned as game
+  art), 45-second overall metadata deadline per game with honest
+  deferral, cached data kept offline.
 - **Ultimate Phase 06** (228.6, release candidate) — complete drive &
   storage detection: every volume (fixed, removable, network, optical,
   not-ready) with label, capacity, free space, filesystem and type.
