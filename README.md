@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,19 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 09** (228.9, release candidate) — Download Manager
+  engine & tray parity in the Launcher: Pause all / Resume all use the
+  tray's exact shared selection (held browser proposals are never
+  bulk-paused or bulk-resumed from either surface); the offline
+  Downloads page no longer loops on "Connecting…" forever (auto-connect
+  at most once per 30s, Start engine forces); stale tasks are cleared
+  when the engine disconnects instead of being shown as live; engine
+  event refreshes are coalesced instead of storming tasks.list; tray
+  agent presence (installed / running / not installed) and Start tray
+  are available from the Launcher, with engine version and Manager
+  status shown honestly. One shared engine, one database — Launcher,
+  Manager and tray always show the same tasks. Legal sources only;
+  nothing auto-runs.
 - **Ultimate Phase 08** (228.8, release candidate) — game discovery &
   multi-source management, legal sources only: Steam manifests whose
   install folder was deleted are skipped and counted instead of
