@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,15 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 15** (229.5, release candidate) — social, honest
+  and local only: there is no WIRIPER backend, account, friends list or
+  online presence, and the Social page now says so plainly instead of
+  implying friends are coming. The activity feed is computed only from
+  verified sessions WIRIPER itself observed on this PC (duplicate,
+  unverified and interrupted sessions never count); other launchers'
+  last-played values are no longer shown as WIRIPER activity. Nothing
+  is uploaded — the only share path is a plain-text activity summary
+  you copy yourself.
 - **Ultimate Phase 14** (229.4, release candidate) — achievements &
   profile, real only: 14 achievements computed from verified sessions
   WIRIPER itself observed on this PC (earned dates derived from that
