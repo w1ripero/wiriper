@@ -101,6 +101,12 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Controller profiles per game** (227.5) — per-game deadzone, vibration
+  and remap preset (Standard / Southpaw / A-B / X-Y / triggers-as-bumpers)
+  with a remapping preview, plus deadzone calibration from real rest
+  samples. Profiles apply to WIRIPER navigation/vibration on launch,
+  never injected into games. Gyro/touchpad are not exposed by XInput and
+  are reported unavailable, never estimated.
 - **Backup export/import + schedule** (227.4) — portable local package of
   settings, library and profiles, optionally password-encrypted
   (AES-256-GCM); import verifies integrity and shows the restore preview
