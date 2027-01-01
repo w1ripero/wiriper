@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,25 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 11** (229.1, release candidate) — real AI
+  infrastructure, honest and offline-first: no embedded or shared API
+  key ever; optionally configure your OWN OpenAI-compatible endpoint +
+  model + key (key encrypted on this PC, never shown/logged/backed up)
+  or a local model server on loopback (Ollama / LM Studio). Remote
+  endpoints must be HTTPS, TLS validation is never disabled, the system
+  proxy is honoured, and nothing is sent until you press Ask — the
+  context is redacted local evidence you can preview first. Answers are
+  text only; suggested actions are allowlist-validated and only navigate
+  to the existing journaled tools, never apply settings. Unconfigured,
+  offline or failed requests answer from the local rules engine,
+  labelled "not cloud AI". Reachability from any specific network is
+  not promised; failures report the exact reason.
+- **Ultimate Phase 10** (229.0, release candidate) — real crash
+  diagnostics with privacy: crash evidence is redacted at collection
+  and again on Copy/Export (user paths, IPs, SteamID, JWT/bearer
+  tokens, passwords, UNC paths), nothing is uploaded; Clear history
+  clears both crash stores; WER/log scanning is bounded; corrupt
+  crash records are sanitized on load instead of breaking the page.
 - **Ultimate Phase 09** (228.9, release candidate) — Download Manager
   engine & tray parity in the Launcher: Pause all / Resume all use the
   tray's exact shared selection (held browser proposals are never
