@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,16 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 05** (228.5, release candidate) — real, measurable
+  Boost / Cleaner / Auto Tune: Boost reports a median-of-3 baseline,
+  the heaviest background apps (never touched), exactly which tweaks
+  apply or are skipped and why, a measured before/after delta and the
+  rollback path; an already-optimized PC changes nothing and asks for
+  no admin prompt. Cleaner verifies freed space by re-scan against the
+  preview estimate. Auto Tune always explains why it stopped, persists
+  its last report, and verifies the revert instead of claiming
+  "back to normal" blindly. No FPS is promised; Defender, firewall
+  and Windows Update are never touched.
 - **Ultimate Phase 04** (228.4, release candidate) — GPU detection &
   management repair: explicit operation state machine (Idle, Detecting,
   Preparing, Applying, Verifying, Completed, Failed, Cancelled) so
