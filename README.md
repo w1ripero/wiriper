@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,15 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 16** (229.6, release candidate) — wallpaper
+  personalization, licensed and user-imported only: bundled wallpapers
+  ship with WIRIPER, and you can import your own JPG/PNG/WebP/BMP image
+  (validated by file content, not just extension; under 30 MB). WIRIPER
+  downloads and scrapes no wallpapers from anywhere. Imported images are
+  copied into WIRIPER's own folder under a content-hash name — your
+  original file is never touched, and removing a custom wallpaper
+  deletes only WIRIPER's copy. The rights to an imported image are yours
+  to check.
 - **Ultimate Phase 15** (229.5, release candidate) — social, honest
   and local only: there is no WIRIPER backend, account, friends list or
   online presence, and the Social page now says so plainly instead of
