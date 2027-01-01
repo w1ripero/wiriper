@@ -8,13 +8,13 @@ like a PS5/Xbox dashboard — Home, Arcade, Library, Store, Social and Search �
 while Windows itself stays one step away and always recoverable.
 
 > **Status: BETA — not final.** WIRIPER is under active development by
-> [Mobin Ahmadi](https://github.com/w1ripero). Builds are currently
+> WIRIPER contributors. Builds are currently
 > **unsigned**, so Windows SmartScreen will warn on first run. Update
 > integrity is protected by a signed update manifest + SHA-256 verification
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,20 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 04** (228.4, release candidate) — GPU detection &
+  management repair: explicit operation state machine (Idle, Detecting,
+  Preparing, Applying, Verifying, Completed, Failed, Cancelled) so
+  "GPU change already in progress" can never wedge forever — a hung
+  operation times out after 90 s, releases the page and reports the
+  exact failure; exceptions free the lock; Advanced apply/Keep/Revert
+  run async (no UI freeze). All adapters are enumerated (registry +
+  nvidia-smi) with vendor, integrated/dedicated kind and driver;
+  unsupported tuning (AMD/Intel) stays hidden with an honest reason.
+  Windows has no supported global active-GPU switch here — per-game
+  GPU preference with registry readback is the supported path, and
+  nothing claims a switch it did not make. Reduce Motion stays OFF
+  by default. **Release candidate — not final until retested on the
+  real PC.**
 - **Ultimate Phase 03** (228.3, release candidate) — first-run
   onboarding, iPhone-style: greeting (پارسی welcome-only, Sheed
   SemiBold), language, name, avatar, then real system detection
