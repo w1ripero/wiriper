@@ -101,6 +101,18 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 02** (228.2, release candidate) — UI stability:
+  async metadata/artwork/rescan completions no longer rebuild the page
+  under your focus (the Settings-opens-News index shift), same-page
+  rebuilds restore focus by action identity, a parked mouse no longer
+  steals focus from freshly built tiles, double-press/non-left presses
+  cannot double-navigate, and a page that fails to build shows
+  Retry/Home with the exact error instead of a blank screen. Reduce
+  Motion stays OFF by default; the explicit toggle works centrally and
+  save failures are reported. Phase 01 audit P0 fixes carried (GPU
+  readback, optimizer verify/restore honesty, empty store/news
+  responses no longer wipe cache). **Release candidate — not final
+  until retested on the real PC.**
 - **Repair phase** (228.1, release candidate) — after a real-PC test
   reported Optimize/GPU Tune/Store/Console Mode broken, the root causes
   were fixed: Console Mode readback called a non-existent registry API
