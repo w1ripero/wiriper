@@ -1,0 +1,164 @@
+# WIRIPER
+
+### Your PC. Now a console.
+
+WIRIPER is a console-first gaming environment for Windows 11: a full-screen,
+controller-first launcher that turns a gaming PC into something that feels
+like a PS5/Xbox dashboard — Home, Arcade, Library, Store, Social and Search —
+while Windows itself stays one step away and always recoverable.
+
+> **Status: BETA — not final.** WIRIPER is under active development by
+> [Mobin Ahmadi](https://github.com/w1ripero). Builds are currently
+> **unsigned**, so Windows SmartScreen will warn on first run. Update
+> integrity is protected by a signed update manifest + SHA-256 verification
+> (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
+> validation is ongoing; nothing here claims to be a finished product.
+
+![WIRIPER Home](docs/home.png)
+
+## Download
+
+Get the latest build from **[Releases](https://github.com/w1ripero/wiriper/releases/latest)**:
+
+| Package | What it is |
+|---|---|
+| `WIRIPER-<version>-Setup.exe` | Per-user installer (no admin needed). Installs to `%LOCALAPPDATA%\Programs\WIRIPER`, adds Desktop + Start Menu shortcuts and a clean uninstaller. |
+| `WIRIPER-<version>-Portable-win-x64.zip` | Portable build. Unzip anywhere and run `WIRIPER.exe`. No installation. |
+| `update-manifest.json` | Signed update manifest consumed by the in-app updater. |
+| `SHA256SUMS.txt` | SHA-256 checksums for every release asset. |
+
+**Requirements:** Windows 11 x64 (Windows 10 x64 may work, untested),
+a DirectX 11-class GPU, ~250 MB free disk. A controller is recommended;
+keyboard and mouse work everywhere.
+
+> ⚠️ **SmartScreen warning:** because builds are not yet Authenticode-signed,
+> Windows may show "Windows protected your PC". Choose *More info → Run
+> anyway* only if you downloaded from this repository's Releases page and
+> the SHA-256 matches `SHA256SUMS.txt`.
+
+## What WIRIPER does
+
+### Console shell
+- **Home** — Continue Playing, free-game events, profile, clock, controller
+  and audio status, exactly like a console dashboard.
+- **Arcade / Library / Apps** — every installed game and app in one place.
+- **Store** — live deals and free games aggregated from official sources
+  only: Steam and GOG for deals, Epic and GamerPower for free games
+  (optional IsThereAnyDeal key for wider multi-store coverage). Wishlist
+  price alerts, deal history from real observations, free-claim reminders.
+  Official store links only — no keyshops, no cracked-game downloads, ever.
+- **Social / Search** — on-screen keyboard, command palette, notifications,
+  achievements where the source provides them. No fake friends, no fake
+  presence, no invented numbers anywhere: unknown data is shown as unknown.
+- **Welcome setup** — an iPhone-unboxing-style first run: multilingual
+  greeting (including «خوش آمدید» in Sheed SemiBold), language, name,
+  avatar, then straight into Home. The interface itself is English.
+- **TV & controller** — overscan-safe inset with calibration guides,
+  controller reconnect focus reclaim, unified D-pad behaviour in dialogs,
+  reduced motion, text scaling, high-contrast focus ring.
+
+### Library intelligence
+- Automatic detection of Steam / Epic / GOG / Riot and folder-installed
+  games across all drives, with a review queue for uncertain matches —
+  WIRIPER asks instead of guessing.
+- Artwork and metadata fetched from official/keyless sources and cached
+  locally; edition-aware matching; missing-artwork repair.
+- Library Health: detection confidence with evidence, duplicate installs
+  kept separate (never auto-merged), honest playtime (real Steam/session
+  records only), hashed library backup export/import.
+
+### Performance suite (measured, reversible)
+- **System Intelligence** — CPU/GPU/RAM/motherboard/disks/network with
+  evidence-only health reporting.
+- **Windows Optimization Center** — Performance / Competitive / Balanced /
+  Quality / Streaming / Custom profiles with preview, confirmation,
+  restore point, measured Before/After and one-click rollback.
+  Defender, Firewall and Windows Update are never disabled.
+- **CPU / GPU / RAM centers** with evidence-based bottleneck diagnosis.
+- **Gaming Performance** — frame pacing and 1% lows via PresentMon,
+  post-session reports with A–E session grade, click-through overlay
+  presets (no DLL injection, no game-memory access — anti-cheat safe).
+- **Smart Game Profiles** — per-game launch arguments, config
+  backup/restore with SHA-256, in-game graphics presets with byte-exact
+  restore, measured profile suggestions (never auto-applied).
+- **Network Center** — real ping / packet-loss / jitter / DNS diagnostics;
+  honest about what DNS can and cannot do for game latency.
+- **Cleaner & Maintenance** — preview-before-delete caches and temp,
+  storage analyzer, duplicate detection by hash. Personal files are
+  never auto-deleted.
+- **Live Monitoring & Benchmark Laboratory** — live charts, saved
+  sessions, CSV export; CPU/GPU/RAM/storage/network benchmarks with a
+  transparent score formula and Before/After regression flags.
+- **Performance Doctor** — a local rules engine (honestly labelled
+  "not cloud AI") that explains *why* performance is poor from measured
+  evidence, with risk, rollback and verification for every recommendation.
+  Nothing is applied automatically.
+- **Crash analysis** — correlates abnormal exits with measured sessions
+  and Windows event data.
+- **PC Test** — 19 read-only one-click checks (GPU, audio, display,
+  Bluetooth, controller, TV, Store, downloads…) with a redacted export
+  bundle for support.
+
+### Downloads & ecosystem
+- Native **Downloads** section connected to the separate WIRIPER Download
+  Engine service (segmented multi-connection downloads, crash-safe resume,
+  queues, scheduling, integrity checks — legal/official sources only).
+  When the service is not installed, WIRIPER says so honestly.
+- **Ecosystem** page shows real installed/running status of the companion
+  apps (WIRIPER Doctor, Download Manager) — detected from disk and
+  process state, never faked.
+
+### In-app updates
+Settings → System → Updates:
+
+1. **Check for updates** reads the signed manifest from this repository's
+   latest GitHub Release.
+2. The manifest signature (ECDSA P-256) and the package SHA-256 are
+   verified before anything is installed; unsigned, tampered or corrupted
+   updates are refused.
+3. Settings and library state are backed up automatically before updating.
+4. The previous build is kept for **one-click rollback**.
+5. An update safety dry-run proves the refusal paths on demand.
+
+## Honest limitations
+
+- **Beta, not final.** Expect rough edges; report them in Issues.
+- **Unsigned builds** — SmartScreen will warn (see above).
+- **Sheed font licence:** the «خوش آمدید» welcome greeting uses Sheed
+  SemiBold, a commercial typeface supplied by the project owner for his
+  own builds. A software licence is required before any wider commercial
+  redistribution; if you fork this project, replace that font.
+- Sensor readings (temperatures, GPU power) depend on your hardware and
+  drivers; unavailable sensors are shown as unavailable, never invented.
+- Some Windows-only paths (registry tweaks, NVML tuning, PresentMon
+  capture) are still being validated on real hardware.
+- Glass surfaces are baked material plates, not live backdrop blur.
+
+## Building from source
+
+WIRIPER is C# / .NET 8 / Avalonia 11.2.3, code-only UI, built on Linux for
+Windows x64:
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true
+```
+
+The launcher references the shared download-engine IPC project from the
+companion download-engine repository; see `Wiriper.csproj`.
+
+## Project family
+
+- **WIRIPER** (this repo) — the console launcher.
+- **WIRIPER Download Engine / Manager** — background download service +
+  standalone manager.
+- **WIRIPER Doctor** — PC diagnostics, security and repair companion.
+- **WIRIPER website** — https://w1ripero.github.io/wiriper-site/
+
+## Licence
+
+Source is published for transparency and personal use. Third-party
+components keep their own licences (Inter, IBM Plex Sans Arabic and
+Microsoft Fluent Emoji under their respective terms; PresentMon under
+`LICENSE-PresentMon.txt`; Sheed as noted above). Game artwork and store
+data belong to their respective owners and are fetched at runtime from
+official sources.
