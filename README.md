@@ -98,6 +98,10 @@ keyboard and mouse work everywhere.
 - **PC Test** — 19 read-only one-click checks (GPU, audio, display,
   Bluetooth, controller, TV, Store, downloads…) with a redacted export
   bundle for support.
+- **About** (227.0) — version, live update-feed status and honest
+  unsigned/licence notes in one page, plus a **redacted crash-report
+  export**: identifiers are stripped locally before writing and nothing
+  is uploaded.
 
 ### Downloads & ecosystem
 - Native **Downloads** section connected to the separate WIRIPER Download
