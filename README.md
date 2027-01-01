@@ -101,6 +101,12 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Network depth** (227.8) — DNS benchmark ranking your current DNS
+  against Cloudflare / Google / Quad9 / OpenDNS by repeated real
+  queries (lookup speed only — DNS never claimed to cut in-game
+  latency), per-game ping history with trend from measured gateway +
+  internet series, an MTU probe, and measured adapter guidance.
+  Nothing is applied from the page.
 - **Storage depth** (227.7) — per-drive game sizes from Steam manifests
   or measured folders (unknown stays unknown, never estimated), safe
   move-game guidance using each store's own supported route (WIRIPER
