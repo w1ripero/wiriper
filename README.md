@@ -101,6 +101,21 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Repair phase** (227.9, release candidate) — after a real-PC test
+  reported Optimize/GPU Tune/Store/Console Mode broken, the root causes
+  were fixed: Console Mode readback called a non-existent registry API
+  (switch always showed OFF), GPU Tune could report success when the
+  driver ignored writes (now readback-verified, NVML searched in
+  System32/NVSMI/DriverStore), optimizer presets asked one UAC prompt
+  per tweak (now one prompt, exact per-value errors, rollback journal),
+  Store offers were withheld behind slow enrichment on filtered
+  networks (now budgeted, fallback hosts, exact per-source errors,
+  offline cache), technical collectors could hang forever on a stuck
+  tool (now hard timeouts), metadata gained a Wikipedia/Wikimedia
+  fallback reachable from Iran, and news gained Zoomit (زومیت) RSS.
+  New **Repair diagnostics** page shows exact subsystem state and
+  exports a redacted log. **Release candidate — not final until
+  retested on the real PC.**
 - **Network depth** (227.8) — DNS benchmark ranking your current DNS
   against Cloudflare / Google / Quad9 / OpenDNS by repeated real
   queries (lookup speed only — DNS never claimed to cut in-game
