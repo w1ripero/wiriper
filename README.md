@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,17 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 08** (228.8, release candidate) — game discovery &
+  multi-source management, legal sources only: Steam manifests whose
+  install folder was deleted are skipped and counted instead of
+  showing as installed ghost entries; EA and Ubisoft installs are
+  read from their official registry records (custom install paths
+  included, verified on disk, stale rows rejected); Humble and
+  Wargaming folder roots join Steam, Epic, GOG, Xbox, Battle.net,
+  Rockstar, Amazon, itch.io, PC folders and manual adds; every scan
+  records a per-source report (found count + exact error) shown on
+  the Game scanning page. Same game across sources merges once with
+  all sources kept; distinct same-title installs stay separate.
 - **Ultimate Phase 07** (228.7, release candidate) — artwork & metadata
   intelligence: Iran-first provider fallback with no key needed
   (official Steam/Epic → Wikipedia/Wikimedia → optional IGDB /
