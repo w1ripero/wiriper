@@ -101,6 +101,17 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 03** (228.3, release candidate) — first-run
+  onboarding, iPhone-style: greeting (پارسی welcome-only, Sheed
+  SemiBold), language, name, avatar, then real system detection
+  (OS/CPU/GPU/RAM/display/controller/drives), library discovery,
+  all-drive storage choice with a most-free-space suggestion, and
+  preferences (animations on by default, start with Windows, deal
+  alerts, startup sound), ending in a summary. Progress persists —
+  an interrupted setup resumes where it stopped; existing users are
+  never forced through it again; a detection failure shows an honest
+  state, never a black screen. **Release candidate — not final
+  until retested on the real PC.**
 - **Ultimate Phase 02** (228.2, release candidate) — UI stability:
   async metadata/artwork/rescan completions no longer rebuild the page
   under your focus (the Settings-opens-News index shift), same-page
