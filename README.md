@@ -101,6 +101,10 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Universal search** (227.2) — one search across installed games,
+  settings, actions and live deals/free/upcoming offers, with typo
+  tolerance ("setings" still finds Settings), recent searches/commands,
+  and controller on-screen-keyboard word suggestions from real titles.
 - **About** (227.0) — version, live update-feed status and honest
   unsigned/licence notes in one page, plus a **redacted crash-report
   export**: identifiers are stripped locally before writing and nothing
