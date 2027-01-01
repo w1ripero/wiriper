@@ -101,6 +101,12 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Storage depth** (227.7) — per-drive game sizes from Steam manifests
+  or measured folders (unknown stays unknown, never estimated), safe
+  move-game guidance using each store's own supported route (WIRIPER
+  never moves game files itself), duplicate installs with a
+  wasted-space estimate, and a cleanup-candidates preview that deletes
+  nothing.
 - **Audio & display depth** (227.6) — per-game volume/mute profile
   applied on launch with the previous volume restored on exit, measured
   display guidance (current mode vs supported refresh/resolution/HDR),
