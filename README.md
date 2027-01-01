@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,12 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 06** (228.6, release candidate) — complete drive &
+  storage detection: every volume (fixed, removable, network, optical,
+  not-ready) with label, capacity, free space, filesystem and type.
+  The old 3-drive cap that hid F: onward is gone; Storage pages all
+  volumes with a Refresh re-scan, Storage depth pages every drive.
+  Inaccessible volumes are listed honestly, never silently dropped.
 - **Ultimate Phase 05** (228.5, release candidate) — real, measurable
   Boost / Cleaner / Auto Tune: Boost reports a median-of-3 baseline,
   the heaviest background apps (never touched), exactly which tweaks
