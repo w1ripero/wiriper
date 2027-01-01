@@ -101,7 +101,7 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
-- **Repair phase** (227.9, release candidate) — after a real-PC test
+- **Repair phase** (228.0, release candidate) — after a real-PC test
   reported Optimize/GPU Tune/Store/Console Mode broken, the root causes
   were fixed: Console Mode readback called a non-existent registry API
   (switch always showed OFF), GPU Tune could report success when the
