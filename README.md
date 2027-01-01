@@ -98,6 +98,9 @@ keyboard and mouse work everywhere.
 - **PC Test** — 19 read-only one-click checks (GPU, audio, display,
   Bluetooth, controller, TV, Store, downloads…) with a redacted export
   bundle for support.
+- **Local profile** (227.1) — milestones earned only from verified
+  sessions on this PC; no friends list, no connected accounts, nothing
+  invented or uploaded.
 - **About** (227.0) — version, live update-feed status and honest
   unsigned/licence notes in one page, plus a **redacted crash-report
   export**: identifiers are stripped locally before writing and nothing
