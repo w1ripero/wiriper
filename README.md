@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,12 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 13** (229.3, release candidate) — console
+  controller UX: dominant-axis left-stick navigation (diagonals follow
+  the stronger push), accelerating hold-to-repeat, LT/RT page jumps,
+  right-stick list scrolling, and a Console Controls page listing the
+  real bindings with honest connected/not-detected state. No simulated
+  controller, no invented battery percentage.
 - **Ultimate Phase 12** (229.2, release candidate) — background
   intelligence & safe automatic maintenance: one scheduler owns
   background upkeep with a visible journal. Read-only health and cache
