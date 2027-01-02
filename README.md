@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,15 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Strict audit 230.0** (release candidate) — eleven self-tests
+  (gaming performance, smart profiles, network, cleaner, monitor,
+  benchmark, doctor, ecosystem, fast-start, health, setup wizard)
+  ran and printed in the evidence but never gated the overall
+  result, so any of them could fail while `result=PASS` was still
+  reported. All eleven now gate the result with failures named, and
+  a regression self-test proves the gate rejects a failing member.
+  QA verdict unchanged: **REJECTED for final certification** until
+  the real-PC retest; RC only.
 - **Strict audit 229.9** (release candidate) — version identity fixed:
   the build name was hard-coded to an old repair build, so `--version`
   and every report (benchmark, store self-test, crash/support export)
