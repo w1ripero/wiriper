@@ -101,6 +101,16 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Strict audit 230.7** (release candidate) — remaining toggles
+  were silent-fail: cleaner schedule, smart notifications, overlay
+  metrics, monitor interval/visible metrics, free-claim reminders,
+  avatar clear, corrected-match clear, Game Mode suspend list, RGB
+  assignment/profile delete and Data saver ignored the save result
+  and still claimed success, so a failed write reverted on next
+  launch without a word. Every caller now checks whether the write
+  persisted; success is claimed only when verified, otherwise an
+  honest "Could not save" toast. QA verdict unchanged: **REJECTED
+  for final certification** until the real-PC retest; RC only.
 - **Strict audit 230.6** (release candidate) — settings toggles
   were silent-fail: automatic backups, backup schedule, Auto
   Gaming Mode, quiet hours and AOD toggle/idle/preview ignored the
