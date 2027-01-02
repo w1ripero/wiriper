@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,14 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Strict audit 230.4** (release candidate) — history-clear
+  actions were silent-fail: crash/session/report/FPS/notification
+  clears ignored store-write failures and still toasted "cleared",
+  so a failed clear resurrected on next launch without a word.
+  Every clear now returns whether it persisted (crash clear needs
+  both stores) and success is claimed only on a verified write.
+  QA verdict unchanged: **REJECTED for final certification** until
+  the real-PC retest; RC only.
 - **Strict audit 230.3** (release candidate) — pin-to-hero save was
   silent-fail: every persistence error was swallowed and the UI
   still toasted "Pinned to Home" / "Unpinned", so a failed save
