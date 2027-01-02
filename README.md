@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,15 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Strict audit 230.1** (release candidate) — wallpaper selection
+  save was silent-fail: every persistence error was swallowed and
+  the UI still toasted "Wallpaper applied", so a failed save
+  reverted on next launch without a word. The save is now atomic
+  (tmp + move) with read-back verification; success is claimed only
+  when verified, otherwise the toast says session-only with the
+  exact reason. Removing a custom wallpaper no longer double-toasts.
+  QA verdict unchanged: **REJECTED for final certification** until
+  the real-PC retest; RC only.
 - **Strict audit 230.0** (release candidate) — eleven self-tests
   (gaming performance, smart profiles, network, cleaner, monitor,
   benchmark, doctor, ecosystem, fast-start, health, setup wizard)
