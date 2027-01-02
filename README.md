@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,16 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 17** (229.7, release candidate) — integration and
+  regression validation: the overall self-test result was permanently
+  FAIL because dozens of legacy checks compared the version string for
+  exact equality with an old release, masking real regressions, and the
+  newest phases were not gated at all. Version checks are now "at
+  least", every Ultimate phase self-test gates the result with failures
+  named, environment-dependent checks are reported separately, and a
+  new Integration page (Performance Doctor) shows the phase registry
+  with live checks for this build. Not final until retested on the
+  real PC.
 - **Ultimate Phase 16** (229.6, release candidate) — wallpaper
   personalization, licensed and user-imported only: bundled wallpapers
   ship with WIRIPER, and you can import your own JPG/PNG/WebP/BMP image
