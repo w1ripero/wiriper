@@ -101,6 +101,15 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Ultimate Phase 18** (229.8, release candidate) — release engineering
+  and final delivery, with an honest independent QA verdict computed
+  from evidence, not declared by the build: **REJECTED for final
+  certification** while real-PC blockers (GPU Tune on the real GPU,
+  installer/uninstaller, controller, Iran-network Store/metadata) and
+  the Sheed font licence remain unverified. This build ships as an RC
+  only. A new Release page (Performance Doctor) lists every blocker
+  with its severity and evidence; the phase registry is now complete
+  (Ultimate phases 01-18). Only a real-PC retest can change the verdict.
 - **Ultimate Phase 17** (229.7, release candidate) — integration and
   regression validation: the overall self-test result was permanently
   FAIL because dozens of legacy checks compared the version string for
