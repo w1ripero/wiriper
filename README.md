@@ -101,6 +101,13 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Strict audit 229.9** (release candidate) — version identity fixed:
+  the build name was hard-coded to an old repair build, so `--version`
+  and every report (benchmark, store self-test, crash/support export)
+  named the wrong version. The name is now derived from the version
+  itself and can never go stale; the recovery guard no longer depends
+  on a stale prefix. QA verdict unchanged: **REJECTED for final
+  certification** until the real-PC retest; RC only.
 - **Ultimate Phase 18** (229.8, release candidate) — release engineering
   and final delivery, with an honest independent QA verdict computed
   from evidence, not declared by the build: **REJECTED for final
