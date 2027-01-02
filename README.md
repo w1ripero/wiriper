@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](docs/home.png)
+![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
 
 ## Download
 
