@@ -14,7 +14,7 @@ while Windows itself stays one step away and always recoverable.
 > (see [In-app updates](#in-app-updates)). Real-PC / TV / controller
 > validation is ongoing; nothing here claims to be a finished product.
 
-![WIRIPER Home](https://w1ripero.github.io/wiriper-site/assets/home.jpg)
+![WIRIPER Home](docs/home.png)
 
 ## Download
 
@@ -101,6 +101,15 @@ keyboard and mouse work everywhere.
 - **Local profile** (227.1) — milestones earned only from verified
   sessions on this PC; no friends list, no connected accounts, nothing
   invented or uploaded.
+- **Strict audit 230.6** (release candidate) — settings toggles
+  were silent-fail: automatic backups, backup schedule, Auto
+  Gaming Mode, quiet hours and AOD toggle/idle/preview ignored the
+  save result and still claimed success, so a failed write
+  reverted on next launch without a word. Every caller now checks
+  whether the write persisted; success is claimed only when
+  verified, otherwise an honest "Could not save" toast. QA
+  verdict unchanged: **REJECTED for final certification** until
+  the real-PC retest; RC only.
 - **Strict audit 230.5** (release candidate) — per-game profile
   edits were silent-fail: audio volume/mute, controller
   deadzone/vibration/remap, both profile-remove buttons, deadzone
